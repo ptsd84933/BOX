@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C 盘清理助手</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">C<span>:</span></div>
+      <div class="brand-text">
+        <h1>C 盘清理助手</h1>
+        <p class="sub">按步骤选择性优化 · 全部使用 Windows 原生机制</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="badge" id="adminBadge">检测中…</span>
+      <button class="btn ghost" id="btnScan">
+        <svg viewBox="0 0 16 16" width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.8 10.8 L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        扫描分析
+      </button>
+      <button class="btn ghost" id="btnRefresh">
+        <svg viewBox="0 0 16 16" width="14" height="14"><path d="M13 8a5 5 0 1 1-1.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13 2v3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        刷新状态
+      </button>
+    </div>
+  </header>
+
+  <section class="diskbar">
+    <div class="disk-head">
+      <div class="disk-title">
+        <span class="drive-letter" id="driveLetter">C:</span>
+        <span class="disk-num" id="diskText">正在读取磁盘信息…</span>
+      </div>
+      <div class="disk-legend">
+        <span><i class="dot used"></i>已用 <b id="usedText">—</b></span>
+        <span><i class="dot free"></i>可用 <b id="freeText">—</b></span>
+        <span class="pct" id="pctText"></span>
+      </div>
+    </div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <main>
+    <nav class="steps" id="stepNav"></nav>
+    <div class="content" id="stepList">
+      <div class="loading">正在加载…</div>
+    </div>
+  </main>
+
+  <div class="actionbar">
+    <div class="sel-info">
+      <span id="selCount">已选 0 项</span>
+      <span class="sel-hint" id="selHint">勾选需要执行的步骤或子项</span>
+    </div>
+    <div class="actionbar-btns">
+      <button class="btn ghost" id="btnReset">重置选择</button>
+      <button class="btn primary" id="btnRun" disabled>开始执行</button>
+    </div>
+  </div>
+
+  <footer class="logbar" id="logbar">
+    <div class="log-head">
+      <div class="log-title">
+        <span class="log-dot"></span>
+        执行日志
+        <span class="log-status" id="logStatus">就绪</span>
+      </div>
+      <div class="log-tools">
+        <button class="btn tiny" id="btnClearLog">清空</button>
+        <button class="btn tiny" id="btnToggleLog">收起</button>
+      </div>
+    </div>
+    <div class="log-body" id="logBody">
+      <div class="log-empty">暂无日志。勾选优化项后点击「开始执行」。</div>
+    </div>
+  </footer>
+
+</div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
