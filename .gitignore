@@ -1,0 +1,12 @@
+dist/
+CDiskCleaner-source.zip
+shot*.png
+_*.js
+_*.png
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+.vscode/
+.idea/
+*.log
